@@ -32,7 +32,10 @@ async function streams(type,id){
  for(const candidate of uniq.slice(0,3)){
   if(!titles.some(t=>normalize(candidate.name)===normalize(t)||normalize(candidate.original_name)===normalize(t)))continue;
   try{
-   const d=await getJson(`${API}/film/${encodeURIComponent(candidate.slug)}`);const movie=d.movie||d;
+   const d=await getJson(`${API}/film/${encodeURIComponent(candidate.slug)}`);const movie=d.movie||d;console.log(
+  '[NGUONC DETAIL]',
+  JSON.stringify(d).slice(0, 3000)
+);
    for(const server of movie.episodes||[]){
     const entry=episodePick(server.items||server.server_data||[],epNum,isMovie);if(!entry)continue;
     let url=directHls(entry.m3u8||entry.link_m3u8);
