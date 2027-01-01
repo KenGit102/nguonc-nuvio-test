@@ -25,7 +25,7 @@ async function streams(type,id){
  const [imdb,seasonRaw,epRaw]=id.split(':');const isMovie=type==='movie';const season=Number(seasonRaw)||1,epNum=Number(epRaw)||1;
  const meta=await imdbInfo(imdb,type);const titles=[meta.name,meta.originalName].filter(Boolean);
  let matches=[];
- for(const title of titles){try{const d=await getJson(`${API}/films/search?keyword=${encodeURIComponent(title)}&page=1`);matches.push(...(d.items||[]));}catch(e){console.warn('Search:',e.message);}}
+ for(const title of titles){try{const d=await getJson(`${API}/films/search?keyword=${encodeURIComponent(title)}&page=1`);console.log('[NGUONC SEARCH]', title, JSON.stringify(d).slice(0, 1000));matches.push(...(d.items||[]));}catch(e){console.warn('Search:',e.message);}}
  const uniq=[...new Map(matches.filter(x=>x.slug).map(x=>[x.slug,x])).values()];
  uniq.sort((a,b)=>Number(normalize(a.name)===normalize(meta.name))*-1-Number(normalize(b.name)===normalize(meta.name))*-1);
  const out=[];
