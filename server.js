@@ -14,7 +14,15 @@ async function resolveEmbed(embed){
   const html=await getText(embed,'https://phim.nguonc.com/');
   console.log(
   '[STREAMC DEBUG]',
-   console.log('[STREAMC CHECK]', {
+  'HTML length:',
+  html.length,
+  'Has M3U8:',
+  html.includes('.m3u8'),
+  'Has data-obf:',
+  html.includes('data-obf')
+);
+
+console.log('[STREAMC CHECK]', {
   packed: html.includes('eval(function(p,a,c,k,e,d)'),
   iframe: /<iframe/i.test(html),
   video: /<video/i.test(html),
