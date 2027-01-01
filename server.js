@@ -21,6 +21,7 @@ async function resolveEmbed(embed){
   'Has data-obf:',
   html.includes('data-obf')
 );
+  
 console.log('[STREAMC CHECK]', {
   packed: html.includes('eval(function(p,a,c,k,e,d)'),
   iframe: /<iframe/i.test(html),
@@ -29,9 +30,17 @@ console.log('[STREAMC CHECK]', {
   player: /player|videojs|hlsjs|jwplayer/i.test(html),
   scripts: (html.match(/<script/gi) || []).length
 });
-  const scriptSources = [...html.matchAll(
-  /<script\b[^>]*\bsrc=["']([^"']+)["']/gi
-)].map(m =.log('[STREAMC SCRIPTS]', scriptSources);
+ const scriptSources = [];
+
+const scriptRegex = /<script[^"']+["']/gi;
+
+let scriptMatch;
+
+while ((scriptMatch = scriptRegex.exec(html)) !== null) {
+  scriptSources.push(scriptMatch[1]);
+}
+
+console.log('[STREAMC SCRIPTS]', scriptSources);
    const m=html.match(/https?:\/\/[^\s"'<>\\]+\.m3u8(?:\?[^\s"'<>\\]*)?/i);
   if(m)return directHls(m[0]);
   const obf=html.match(/data-obf=["']([^"']+)["']/i);
