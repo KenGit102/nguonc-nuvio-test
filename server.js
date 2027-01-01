@@ -21,7 +21,6 @@ async function resolveEmbed(embed){
   'Has data-obf:',
   html.includes('data-obf')
 );
-
 console.log('[STREAMC CHECK]', {
   packed: html.includes('eval(function(p,a,c,k,e,d)'),
   iframe: /<iframe/i.test(html),
