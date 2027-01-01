@@ -32,7 +32,7 @@ console.log('[STREAMC CHECK]', {
 });
  const scriptSources = [];
 
-const scriptRegex = /<script[^"']+["']/gi;
+const scriptRegex = /<script\b[^"']+["']/gi;
 
 let scriptMatch;
 
