@@ -32,15 +32,15 @@ console.log('[STREAMC CHECK]', {
 });
  const scriptSources = [];
 
-const scriptRegex = /<script\b[^"']+["']/gi;
+const regex = /<script\b[^"']+["']/gi;
 
-let scriptMatch;
+let match;
 
-while ((scriptMatch = scriptRegex.exec(html)) !== null) {
-  scriptSources.push(scriptMatch[1]);
+while ((match = regex.exec(html)) !== null) {
+  scriptSources.push(match[1]);
 }
 
-console.log('[STREAMC SCRIPTS]', scriptSources);
+console.log('[STREAMC SCRIPTS]', JSON.stringify(scriptSources));
    const m=html.match(/https?:\/\/[^\s"'<>\\]+\.m3u8(?:\?[^\s"'<>\\]*)?/i);
   if(m)return directHls(m[0]);
   const obf=html.match(/data-obf=["']([^"']+)["']/i);
