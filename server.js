@@ -12,6 +12,15 @@ async function resolveEmbed(embed){
  if(!/^https?:\/\//i.test(String(embed||'')))return null;
  try{
   const html=await getText(embed,'https://phim.nguonc.com/');
+  console.log(
+  '[STREAMC DEBUG]',
+  'HTML length:',
+  html.length,
+  'Has M3U8:',
+  html.includes('.m3u8'),
+  'Has data-obf:',
+  html.includes('data-obf')
+);
   const m=html.match(/https?:\/\/[^\s"'<>\\]+\.m3u8(?:\?[^\s"'<>\\]*)?/i);
   if(m)return directHls(m[0]);
   const obf=html.match(/data-obf=["']([^"']+)["']/i);
