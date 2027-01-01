@@ -48,6 +48,7 @@ async function streams(type,id){
 const server=http.createServer(async(req,res)=>{
  res.setHeader('Access-Control-Allow-Origin','*');res.setHeader('Cache-Control','public,max-age=120');
  const pathname=new URL(req.url,'http://localhost').pathname;
+ console.log('[REQUEST]', req.method, pathname);
  try{
   if(pathname==='/manifest.json')return send(res,{...manifest});
   if(pathname==='/health')return send(res,{ok:true});
