@@ -30,14 +30,7 @@ console.log('[STREAMC CHECK]', {
   player: /player|videojs|hlsjs|jwplayer/i.test(html),
   scripts: (html.match(/<script/gi) || []).length
 });
-  'HTML length:',
-  html.length,
-  'Has M3U8:',
-  html.includes('.m3u8'),
-  'Has data-obf:',
-  html.includes('data-obf')
-);
-  const m=html.match(/https?:\/\/[^\s"'<>\\]+\.m3u8(?:\?[^\s"'<>\\]*)?/i);
+   const m=html.match(/https?:\/\/[^\s"'<>\\]+\.m3u8(?:\?[^\s"'<>\\]*)?/i);
   if(m)return directHls(m[0]);
   const obf=html.match(/data-obf=["']([^"']+)["']/i);
   if(obf){const obj=JSON.parse(Buffer.from(obf[1],'base64').toString('utf8'));if(obj.sUb){const u=new URL(obj.sUb,embed).href;return validUrl(u);}}
