@@ -30,17 +30,15 @@ console.log('[STREAMC CHECK]', {
   player: /player|videojs|hlsjs|jwplayer/i.test(html),
   scripts: (html.match(/<script/gi) || []).length
 });
- const scriptSources = [];
+const scriptSources = [];
 
-const regex = /<script\b[^"']+["']/gi;
+const scriptRegex = /<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi;
 
-let match;
-
-while ((match = regex.exec(html)) !== null) {
-  scriptSources.push(match[1]);
+let scriptMa*h = scriptRegex.exec(html)) !== null) {
+  scriptSources.push(scriptMatch[1]);
 }
 
-console.log('[STREAMC SCRIPTS]', JSON.stringify(scriptSources));
+console.log('[STREAMC SCRIPTS]', scriptSources);
    const m=html.match(/https?:\/\/[^\s"'<>\\]+\.m3u8(?:\?[^\s"'<>\\]*)?/i);
   if(m)return directHls(m[0]);
   const obf=html.match(/data-obf=["']([^"']+)["']/i);
