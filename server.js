@@ -30,6 +30,9 @@ console.log('[STREAMC CHECK]', {
   player: /player|videojs|hlsjs|jwplayer/i.test(html),
   scripts: (html.match(/<script/gi) || []).length
 });
+  const scriptSources = [...html.matchAll(
+  /<script\b[^>]*\bsrc=["']([^"']+)["']/gi
+)].map(m =.log('[STREAMC SCRIPTS]', scriptSources);
    const m=html.match(/https?:\/\/[^\s"'<>\\]+\.m3u8(?:\?[^\s"'<>\\]*)?/i);
   if(m)return directHls(m[0]);
   const obf=html.match(/data-obf=["']([^"']+)["']/i);
